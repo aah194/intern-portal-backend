@@ -4,6 +4,11 @@ const app = express();
 
 app.use(cors());
 
+// Root route so Render doesn't show "Cannot GET /"
+app.get("/", (req, res) => {
+  res.send("Intern Portal Backend is Running 🚀. Use /api/intern or /api/leaderboard.");
+});
+
 // Dummy Intern Data
 app.get("/api/intern", (req, res) => {
   res.json({
